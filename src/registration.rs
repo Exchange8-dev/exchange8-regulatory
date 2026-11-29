@@ -164,6 +164,7 @@ pub fn print(section: Option<String>) -> anyhow::Result<()> {
         service_type: "exchange8:regulatory",
         subdomain: "exchange8-regulatory",
         health_path: "/v1/health",
+        exposure: "internal",
         admin_scopes: ADMIN_SCOPES,
         error_codes: ERROR_CODES,
         consent_providers: &[],
