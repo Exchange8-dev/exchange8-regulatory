@@ -254,13 +254,13 @@ sequenceDiagram
     Note over C,DB: reconciliation backstop: UNIQUE (env_id,jurisdiction,seq)<br/>prevents double submission of a sequence
 ```
 
-### Request family: admin RFW
+### Request family: admin SDUI
 
 ```mermaid
 sequenceDiagram
     autonumber
     participant L as SSO session (browser)
-    participant D as Exchange8:App/Dash RFW host
+    participant D as Exchange8:App/Dash SDUI host
     participant P8 as Sentin8:Proxy (ingress)
     participant SVCQ as exchange8-regulatory
     participant SH as Shield
@@ -272,7 +272,7 @@ sequenceDiagram
     alt deny
         SVCQ-->>P8: 403 (fail-closed)
     else allow
-        SVCQ-->>P8: RFW page definition
+        SVCQ-->>P8: SDUI page definition
         Note over L,SVCQ: data endpoints /v1/admin/sessions and /v1/admin/reports<br/>serve the same flow (registration-declared)
     end
 ```
@@ -388,8 +388,8 @@ action evaluated in step 5 is `exchange8:regulatory:report` (the single
 |---|---|---|---|
 | System (M2M) | Report generation from bus streams (`exchange8:regulatory:report` action) | scope-mirror permit / `sentin8:sys:admin`, `sentin8:sys:org:admin`, `sentin8:sys:env:admin` | outbox event (domain payload, `regulatory_outbox_changed`) |
 | System (M2M) | Regime submission and ACK/NACK ingestion (`exchange8:regulatory:report`) | scope-mirror permit | outbox event + audit journal row, same tx |
-| Admin (RFW) | `/v1/admin/ui/sessions` + `/v1/admin/sessions` (page "Reporters", icon `0xe8cc`) | `exchange8:regulatory:read` / role `exchange8:admin` | - |
-| Admin (RFW) | `/v1/admin/ui/reports` + `/v1/admin/reports` (page "Report History", icon `0xe873`) | `exchange8:regulatory:read` / role `exchange8:admin` | - |
+| Admin (SDUI) | `/v1/admin/ui/sessions` + `/v1/admin/sessions` (page "Reporters", icon `0xe8cc`) | `exchange8:regulatory:read` / role `exchange8:admin` | - |
+| Admin (SDUI) | `/v1/admin/ui/reports` + `/v1/admin/reports` (page "Report History", icon `0xe873`) | `exchange8:regulatory:read` / role `exchange8:admin` | - |
 | Admin | Shield policy-admin API (`exchange8:regulatory:policy:read` / `:write`) | role `exchange8:regulatory:admin` | `sentin8:sys:policy` family |
 | Ops | `GET /v1/health`, `/openapi.json` | unauthenticated health; openapi none | - |
 
@@ -719,7 +719,7 @@ graph TD
 ## 10. Open Questions
 
 - The HTTP surface carries health, `/openapi.json` and the Shield
-  policy-admin API; the RFW admin pages declared in registration
+  policy-admin API; the SDUI admin pages declared in registration
   (`sessions`, `reports`) do not yet have mounted data/UI handlers in this
   binary.
 - Regime transports are configuration surfaces (`regulatory_session`
@@ -737,7 +737,7 @@ graph TD
   or SQL CHECK entry - extending the enum, the CHECKs and the reporter set
   is a target-state change when those regimes are added.
 - Statement purge / archival policy for `regulatory_report` history and
-  the reconciliation view used by admin RFW pages are deferred design
+  the reconciliation view used by admin SDUI pages are deferred design
   items.
 
 ---

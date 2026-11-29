@@ -36,7 +36,7 @@
 | 6 | Acknowledgment reconciliation | Regulator ACKs and NACKs update the report record; duplicate or late acknowledgments are harmless |
 | 7 | Transport-outage resilience | Reports queued during a regime outage are re-formatted with fresh sequences and drained on recovery |
 | 8 | Regulatory event publishing | Report outcomes are published to the platform event bus for downstream consumers (audit, surveillance, ops) |
-| 9 | Admin surfaces | Two RFW admin pages (Reporters, Report History) registered with the platform admin shell |
+| 9 | Admin surfaces | Two SDUI admin pages (Reporters, Report History) registered with the platform admin shell |
 | 10 | Audit trail | Every reporting state change is journaled and delivered to the platform audit ingest |
 
 **What the service does NOT own (business boundary)**
@@ -95,7 +95,7 @@
 |---|---|
 | Enable/disable per regime | A jurisdiction link can be disabled for an environment without code change; a disabled regime produces no submissions |
 | Format per regime | Each regime's connectivity declares its protocol family (FIX, API, file, SFTP) as configuration |
-| Admin visibility | Reporters and report history are inspectable through the platform admin shell (RFW pages) |
+| Admin visibility | Reporters and report history are inspectable through the platform admin shell (SDUI pages) |
 | Event publication | Reporting outcomes fan out on the platform bus so surveillance, audit and ops consume the same truth |
 
 ## 4. Business Events (Outbound)

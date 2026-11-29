@@ -51,7 +51,7 @@ consumer drives:
 | Module | Responsibility |
 |---|---|
 | `regulatory.rs` | `Jurisdiction` (6 regimes, stable keys), `ReportClass`, the normalized `ReportableEvent`, the `Reporter` trait with one impl per regime, `ReportRouter` (fan-out, per-jurisdiction sequences, transport-down retry queue), `FormattedReport` |
-| `registration.rs` | Self-registration: Shield scope-mirror policy set, PG role, admin scopes, error codes, RFW admin pages, M2M DCR grants, SQL init (schema bootstrap applied by `vertical enroll`) |
+| `registration.rs` | Self-registration: Shield scope-mirror policy set, PG role, admin scopes, error codes, SDUI admin pages, M2M DCR grants, SQL init (schema bootstrap applied by `vertical enroll`) |
 
 ```mermaid
 graph TD
@@ -225,7 +225,7 @@ Concepts, not signatures:
 ## 7. Unresolved Questions / Future Designs
 
 - The HTTP surface carries health, `/openapi.json` and the Shield
-  policy-admin API; the RFW admin pages declared in registration
+  policy-admin API; the SDUI admin pages declared in registration
   (`sessions` - Reporters, `reports` - Report History) do not yet have
   mounted data/UI handlers in this binary.
 - Regime transports (FIX session management, API clients, file/SFTP drops)
