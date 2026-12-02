@@ -1,6 +1,5 @@
 # Exchange8:Regulatory
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://exchange8.dev/docs/services/regulatory)
 [![Website](https://img.shields.io/badge/website-exchange8.dev-1a73e8.svg)](https://exchange8.dev)
 ## 1. Summary
@@ -12,8 +11,8 @@ jurisdiction configured for the environment (IIROC/FIXROC, US Reg
 NMS/Reg SHO/CAT, ESMA MiFIR, UK FCA, EMIR, Dodd-Frank), formatted per
 regime by a pluggable reporter, and tracked end-to-end through its
 acknowledgment lifecycle (`sent → acked | rejected | retrying | failed`)
-under a dense, per-(environment, jurisdiction) report sequence. It is a Rust
-axum binary built on the platform `sentin8::shell` crate (Sentin8 Shell):
+under a dense, per-(environment, jurisdiction) report sequence. It is an
+HTTP binary built on the platform `sentin8::shell` crate (Sentin8 Shell):
 self-registration, capped DB pool, health endpoint, Shield policy-admin
 
 ## 2. Motivation
